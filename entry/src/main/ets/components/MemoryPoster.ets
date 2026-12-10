@@ -1,4 +1,4 @@
-﻿import { MemoryItem, lineEn } from '../model/MemoryModels';
+import { MemoryItem, lineEn } from '../model/MemoryModels';
 import { MEMORIES } from '../data/MemoryData';
 
 @Component
@@ -7,6 +7,7 @@ export struct MemoryPoster {
   @Prop isFavorite: boolean = false;
   @Prop reduceMotion: boolean = false;
   @Prop isActive: boolean = false;
+  @State videoReady: boolean = false;
   onOpen: () => void = () => {};
 
   build() {
@@ -25,6 +26,10 @@ export struct MemoryPoster {
           .muted(true)
           .loop(true)
           .controls(false)
+          .opacity(this.videoReady ? 1 : 0)
+          .onPrepared(() => {
+            this.videoReady = true;
+          })
       }
       Column()
         .width('100%')
@@ -122,5 +127,6 @@ export struct MemoryPoster {
     })
   }
 }
+
 
 
