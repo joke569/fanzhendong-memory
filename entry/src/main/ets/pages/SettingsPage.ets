@@ -1,4 +1,4 @@
-import { router, promptAction } from '@kit.ArkUI';
+﻿import { router, promptAction } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { MemoryState } from '../model/MemoryModels';
 import { MemoryStore } from '../services/MemoryStore';
@@ -34,7 +34,7 @@ struct SettingsPage {
 
   async clearData(): Promise<void> {
     await MemoryStore.clearAll();
-    promptAction.showToast({ message: '收藏与手记已清空', duration: 1600 });
+    promptAction.showToast({ message: '收藏与笔记已清空', duration: 1600 });
   }
 
   @Builder
@@ -73,7 +73,7 @@ struct SettingsPage {
             .borderRadius(18)
             .backgroundColor('#26FFFFFF')
             .onClick(() => router.back())
-          Text('回忆设置')
+          Text('设置')
             .fontSize(18)
             .fontWeight(FontWeight.Bold)
             .fontColor('#F6F2E9')
@@ -112,10 +112,10 @@ struct SettingsPage {
 
             Row() {
               Column() {
-                Text('清空收藏与手记')
+                Text('清空收藏与笔记')
                   .fontSize(14)
                   .fontColor('#F6F2E9')
-                Text('只清除本地数据，不影响照片')
+                Text('只清除本地数据，不影响图片')
                   .fontSize(10)
                   .fontColor('#8CF6F2E9')
                   .margin({ top: 4 })
@@ -140,13 +140,13 @@ struct SettingsPage {
                   .fontSize(12)
                   .fontColor('#D9F6F2E9')
                 Blank()
-                Text(`${this.visitedCount} / 22`)
+                Text(`${this.visitedCount} / 27`)
                   .fontSize(11)
                   .fontColor('#E7B768')
               }
               .width('100%')
 
-              Progress({ value: this.visitedCount, total: 22, type: ProgressType.Linear })
+              Progress({ value: this.visitedCount, total: 27, type: ProgressType.Linear })
                 .width('100%')
                 .height(4)
                 .color('#E7B768')
@@ -162,14 +162,14 @@ struct SettingsPage {
                   .fontColor('#E7B768')
                   .margin({ left: 6 })
                 Blank()
-                Text(this.visitedCount >= 10 ? '已解锁 · 巴黎的金色雨' : '继续探索，解锁隐藏回忆')
+                Text(this.visitedCount >= 10 ? '已解锁 · 巴黎的金色雨' : '继续探索，解锁隐藏内容')
                   .fontSize(9)
                   .fontColor(this.visitedCount >= 10 ? '#E7B768' : '#66F6F2E9')
               }
               .width('100%')
 
               if (this.favoriteCount >= 5) {
-                Text('成就 · 三线收藏家：你已经把三条线都留在了手边。')
+                Text('成就 · 全线收藏家：你已经把四条线都留在了手边。')
                   .fontSize(10)
                   .lineHeight(16)
                   .fontColor('#B3F6F2E9')
@@ -185,7 +185,7 @@ struct SettingsPage {
             this.SectionTitle('ABOUT THIS ARCHIVE')
 
             Column() {
-              Text('这是一份独立完成的课程作品，以“生涯 / 球衣 / 球拍”三条线回看樊振东。照片来自公开报道，仅用于课程学习；插画与界面为原创。')
+              Text('这是一份独立完成的课程作品，以“生涯 / 球衣 / 球拍 / 高光”四条线回看樊振东。照片来自公开报道，仅用于课程学习；插画与界面为原创。')
                 .fontSize(12)
                 .lineHeight(21)
                 .fontColor('#B3F6F2E9')
@@ -194,7 +194,7 @@ struct SettingsPage {
                 .lineHeight(15)
                 .fontColor('#59F6F2E9')
                 .margin({ top: 10 })
-              Text('Fan Zhendong Memory Archive · 2026 · v1.0')
+              Text('Fan Zhendong · 2026 · v1.0')
                 .fontSize(9)
                 .fontColor('#40F6F2E9')
                 .margin({ top: 8 })
@@ -219,3 +219,6 @@ struct SettingsPage {
     .backgroundColor('#06070C')
   }
 }
+
+
+

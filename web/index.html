@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
@@ -7,11 +7,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="樊振东" />
-  <meta name="description" content="樊振东 · 三线回忆录：生涯、球衣与球拍的数字记忆档案。" />
+  <meta name="description" content="樊振东：生涯、球衣、球拍与高光。" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
-  <title>樊振东 · 三线回忆录</title>
+  <title>樊振东</title>
 </head>
 <body>
   <div class="app" id="app">
@@ -24,12 +24,12 @@
         <span class="brand-mark">FZD</span>
         <div class="brand-copy">
           <h1>樊振东</h1>
-          <p>三线回忆录 <span>/</span> MEMORY ARCHIVE</p>
+          <p>FAN ZHENDONG</p>
         </div>
       </div>
       <div class="top-actions">
         <button class="glass-pill" id="allBtn" type="button">全部</button>
-        <span class="progress-pill" id="progressText">01 / 22</span>
+        <span class="progress-pill" id="progressText">01 / 27</span>
         <button class="icon-btn" id="timelineBtn" aria-label="时间线" type="button">
           <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h10M5 17h14"/></svg>
         </button>
@@ -66,7 +66,7 @@
       </div>
     </main>
 
-    <nav class="dock" aria-label="回忆线选择">
+    <nav class="dock" aria-label="内容线选择">
       <button class="dock-btn" data-line="career" type="button">
         <span class="dock-no">01</span><span class="dock-label">生涯</span><span class="dock-en">CAREER</span>
       </button>
@@ -75,6 +75,9 @@
       </button>
       <button class="dock-btn" data-line="paddle" type="button">
         <span class="dock-no">03</span><span class="dock-label">球拍</span><span class="dock-en">PADDLE</span>
+      </button>
+      <button class="dock-btn" data-line="highlight" type="button">
+        <span class="dock-no">04</span><span class="dock-label">高光</span><span class="dock-en">HIGHLIGHTS</span>
       </button>
     </nav>
 
@@ -128,7 +131,7 @@
     <div class="sheet-head">
       <p class="eyebrow">THE LONG VIEW</p>
       <h2>一条时间线</h2>
-      <p class="sheet-desc">把 22 段记忆按时间排好，从第一块球拍到当下。</p>
+      <p class="sheet-desc">把 27 段记录按时间排好，从第一块球拍到当下。</p>
     </div>
     <div class="timeline-filters" id="timelineFilters">
       <button class="chip active" data-tl="all" type="button">全部</button>
@@ -157,14 +160,14 @@
         <span class="chevron">›</span>
       </button>
       <div class="journey-card">
-        <div class="journey-head"><span>探索进度</span><strong id="journeyCount">0 / 22</strong></div>
+        <div class="journey-head"><span>探索进度</span><strong id="journeyCount">0 / 27</strong></div>
         <div class="journey-bar"><span id="journeyBar"></span></div>
         <p id="journeyHint">继续探索，解锁隐藏回忆。</p>
         <p id="achievementText" class="achievement"></p>
       </div>
       <div class="about-card">
         <p class="eyebrow">ABOUT THIS ARCHIVE</p>
-        <p>这是一份独立完成的课程作品，以“生涯 / 球衣 / 球拍”三条线回看樊振东。照片来自公开报道，仅用于课程学习；插画与界面为原创。</p>
+        <p>这是一份独立完成的课程作品，以“生涯 / 球衣 / 球拍 / 高光”四条线回看樊振东。照片来自公开报道，仅用于课程学习；插画与界面为原创。</p>
         <p class="credit-line">Photo credits: 新华社 / 人民日报 / 新浪体育 / 萨尔布吕肯俱乐部。版权归原作者所有。</p>
         <p class="credit-line">Fan Zhendong Memory Archive · 2026 · v1.0</p>
       </div>
@@ -175,5 +178,7 @@
   <script src="app.js"></script>
 </body>
 </html>
+
+
 
 

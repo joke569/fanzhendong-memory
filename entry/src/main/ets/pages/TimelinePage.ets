@@ -1,4 +1,4 @@
-import { router } from '@kit.ArkUI';
+﻿import { router } from '@kit.ArkUI';
 import { MEMORIES, getMemories } from '../data/MemoryData';
 import { MemoryItem, MemoryLine, lineEn } from '../model/MemoryModels';
 
@@ -16,6 +16,8 @@ struct TimelinePage {
       this.items = getMemories(MemoryLine.JERSEY);
     } else if (filter === 'paddle') {
       this.items = getMemories(MemoryLine.PADDLE);
+    } else if (filter === 'highlight') {
+      this.items = getMemories(MemoryLine.HIGHLIGHT);
     } else {
       this.items = getMemories(MemoryLine.CAREER);
     }
@@ -112,7 +114,7 @@ struct TimelinePage {
         .width('100%')
         .padding({ left: 16, right: 16, top: 12, bottom: 10 })
 
-        Text('把 22 段记忆按时间排好，从第一块球拍到当下。')
+        Text('把 27 段记录按时间排好，从第一块球拍到当下。')
           .fontSize(11)
           .fontColor('#8CF6F2E9')
           .width('100%')
@@ -124,6 +126,7 @@ struct TimelinePage {
           this.FilterChip('生涯', 'career')
           this.FilterChip('球衣', 'jersey')
           this.FilterChip('球拍', 'paddle')
+          this.FilterChip('高光', 'highlight')
         }
         .width('100%')
         .padding({ left: 18, right: 18, bottom: 6 })
@@ -148,3 +151,4 @@ struct TimelinePage {
     .backgroundColor('#06070C')
   }
 }
+

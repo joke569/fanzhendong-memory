@@ -1,4 +1,4 @@
-import { router, promptAction } from '@kit.ArkUI';
+﻿import { router, promptAction } from '@kit.ArkUI';
 import { common } from '@kit.AbilityKit';
 import { MEMORIES, getMemories } from '../data/MemoryData';
 import { MemoryItem, MemoryLine, MemoryState, lineEn } from '../model/MemoryModels';
@@ -36,7 +36,7 @@ struct Index {
     this.visited = state.visited;
     this.reduceMotion = state.reduceMotion;
     this.activeLine = state.lastLine;
-    if (this.activeLine === 'career' || this.activeLine === 'jersey' || this.activeLine === 'paddle') {
+    if (this.activeLine === 'career' || this.activeLine === 'jersey' || this.activeLine === 'paddle' || this.activeLine === 'highlight') {
       this.items = getMemories(this.lineEnum(this.activeLine));
     } else {
       this.activeLine = 'all';
@@ -53,7 +53,7 @@ struct Index {
     this.loaded = true;
     this.swiperController.changeIndex(index, false);
     if (state.lastId.length > 0) {
-      promptAction.showToast({ message: '已恢复上次回忆', duration: 1600 });
+      promptAction.showToast({ message: '已恢复上次浏览', duration: 1600 });
     }
   }
 
@@ -69,6 +69,9 @@ struct Index {
     }
     if (line === 'paddle') {
       return MemoryLine.PADDLE;
+    }
+    if (line === 'highlight') {
+      return MemoryLine.HIGHLIGHT;
     }
     return MemoryLine.CAREER;
   }
@@ -150,7 +153,7 @@ struct Index {
           .fontWeight(FontWeight.Bold)
           .fontColor('#F6F2E9')
           .letterSpacing(1)
-        Text('三线回忆录 / MEMORY ARCHIVE')
+        Text('FAN ZHENDONG')
           .fontSize(8)
           .fontColor('#8CF6F2E9')
           .letterSpacing(1.2)
@@ -258,11 +261,12 @@ struct Index {
         this.Header()
 
         Swiper(this.swiperController) {
-          ForEach(this.items, (item: MemoryItem) => {
+          ForEach(this.items, (item: MemoryItem, index: number) => {
             MemoryPoster({
               item: item,
               isFavorite: this.isFavorite(item.id),
               reduceMotion: this.reduceMotion,
+              isActive: this.currentIndex === index,
               onOpen: () => this.openDetail(item)
             })
               .width('100%')
@@ -306,3 +310,4 @@ struct Index {
     .backgroundColor('#06070C')
   }
 }
+

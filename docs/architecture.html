@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f8fb;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#172b4d}
 .canvas{width:1400px;height:900px;padding:44px 54px;position:relative;background:
@@ -22,16 +22,16 @@ svg{position:absolute;inset:0;width:1400px;height:900px;pointer-events:none;z-in
 <path d="M700 405 L700 435" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
 <path d="M700 585 L700 615" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#a)"/>
 </svg>
-<h1>“樊振东 · 三线回忆录”系统架构</h1>
+<h1>“樊振东”系统架构</h1>
 <p class="sub">ARKTS / ARKUI · STAGE MODEL · PREFERENCES · 独立完成</p>
 
 <div class="layer" style="height:168px">
   <div class="badge">本人负责：全部模块</div>
   <h2>01 · 表现层 / ArkUI</h2>
   <div class="row" style="height:100px">
-    <div class="box blue"><strong>Index 回忆流</strong><span>Swiper 自动轮播 · Marquee 流动字幕 · Filmstrip 胶片带 · LineDock 三线切换</span></div>
-    <div class="box blue"><strong>Detail 详情</strong><span>大图 · 长文 · 标签 · 收藏 · 回忆手记 · 上一段/下一段</span></div>
-    <div class="box blue"><strong>Timeline 时间线</strong><span>全部 / 生涯 / 球衣 / 球拍筛选 · 条目跳转</span></div>
+    <div class="box blue"><strong>Index 回忆流</strong><span>Swiper 自动轮播 · Marquee 流动字幕 · Filmstrip 胶片带 · LineDock 四线切换</span></div>
+    <div class="box blue"><strong>Detail 详情</strong><span>大图 · 长文 · 标签 · 收藏 · 笔记 · 上一段/下一段</span></div>
+    <div class="box blue"><strong>Timeline 时间线</strong><span>全部 / 生涯 / 球衣 / 球拍 / 高光筛选 · 条目跳转</span></div>
     <div class="box blue"><strong>Settings 设置</strong><span>减少动态效果 · 清空数据 · 探索进度 · 成就解锁</span></div>
   </div>
 </div>
@@ -40,8 +40,8 @@ svg{position:absolute;inset:0;width:1400px;height:900px;pointer-events:none;z-in
   <h2>02 · 业务层 / 状态与规则</h2>
   <div class="row" style="height:82px">
     <div class="box gold"><strong>MemoryState</strong><span>favorites / visited / lastId / lastLine / reduceMotion</span></div>
-    <div class="box gold"><strong>探索与筛选</strong><span>三线过滤、条目索引、上一段/下一段、恢复上次位置</span></div>
-    <div class="box gold"><strong>成就规则</strong><span>visited ≥ 10 解锁“巴黎的金色雨”；favorites ≥ 5 解锁“三线收藏家”</span></div>
+    <div class="box gold"><strong>探索与筛选</strong><span>四线过滤、条目索引、上一段/下一段、恢复上次位置</span></div>
+    <div class="box gold"><strong>成就规则</strong><span>visited ≥ 10 解锁“巴黎的金色雨”；favorites ≥ 5 解锁“全线收藏家”</span></div>
     <div class="box gold"><strong>页面导航</strong><span>router.pushUrl / replaceUrl / back</span></div>
   </div>
 </div>
@@ -49,7 +49,7 @@ svg{position:absolute;inset:0;width:1400px;height:900px;pointer-events:none;z-in
 <div class="layer" style="height:150px">
   <h2>03 · 数据层 / 本地持久化</h2>
   <div class="row" style="height:82px">
-    <div class="box green"><strong>MemoryData</strong><span>22 条记忆：10 生涯 + 7 球衣 + 5 球拍</span></div>
+    <div class="box green"><strong>MemoryData</strong><span>27 条记忆：10 生涯 + 6 球衣 + 5 球拍 + 6 高光</span></div>
     <div class="box green"><strong>MemoryModels</strong><span>MemoryItem / MemoryLine / MemoryState / DetailParams</span></div>
     <div class="box green"><strong>MemoryStore</strong><span>@kit.ArkData Preferences：JSON 数组 + note_&lt;id&gt; 键</span></div>
     <div class="box green"><strong>异常处理</strong><span>JSON.parse try/catch；空状态回退；无数据默认值</span></div>
@@ -59,7 +59,7 @@ svg{position:absolute;inset:0;width:1400px;height:900px;pointer-events:none;z-in
 <div class="layer" style="height:138px;margin-bottom:0">
   <h2>04 · 资源与跨端预览</h2>
   <div class="row" style="height:70px">
-    <div class="box violet"><strong>视觉资产</strong><span>22 张 1080×1440 海报 · 原创插画 + 公开报道资料图</span></div>
+    <div class="box violet"><strong>视觉资产</strong><span>22 张图片 + 6 段 5 秒高光短片 · 原创插画 + 公开报道资料图</span></div>
     <div class="box violet"><strong>应用图标</strong><span>layered_image · startIcon · AppScope / entry resources</span></div>
     <div class="box violet"><strong>HarmonyOS HAP</strong><span>DevEco Studio 5.0.13 · API 17 · Stage 模型</span></div>
     <div class="box violet"><strong>Web / PWA</strong><span>iPhone Safari 可“添加到主屏幕”的跨端预览版</span></div>
@@ -69,3 +69,4 @@ svg{position:absolute;inset:0;width:1400px;height:900px;pointer-events:none;z-in
 <div class="note"><b>数据流：</b>用户操作 → 页面状态（@State）→ MemoryStore → Preferences 文件；重新启动时由 MemoryStore 读取并恢复 lastLine / lastId / favorites / notes。</div>
 <div class="footer">FAN ZHENDONG MEMORY ARCHIVE · SYSTEM ARCHITECTURE · 2026</div>
 </div></body></html>
+

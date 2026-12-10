@@ -1,5 +1,5 @@
-# -*- coding: utf-8 -*-
-"""Single source of truth for the 22 memory items. Generates web/data.js and ArkTS seed data."""
+﻿# -*- coding: utf-8 -*-
+"""Single source of truth for the memory items. Generates web/data.js and ArkTS seed data."""
 import json
 import os
 
@@ -63,54 +63,48 @@ ITEMS = [
          source="公开报道资料图", credit="萨尔布吕肯俱乐部 / 仅课程学习使用"),
     dict(id="career_2026", line="career", no="10", year="2026", date="2026", title="当下",
          subtitle="杜塞尔多夫 · 未完待续", caption="2026 · 杜塞尔多夫 · 未完待续",
-         description="2026年，樊振东转会杜塞尔多夫，继续在球台前。故事没有结束，只是进入下一页。对回忆录来说，当下不是终点，而是正在发生的回忆。",
+         description="2026年，樊振东转会杜塞尔多夫，继续在球台前。故事没有结束，只是进入下一页。对这段记录来说，当下不是终点，而是正在发生的故事。",
          quote="当下不是终点，是正在发生的回忆。",
          tags=["当下", "杜塞尔多夫", "未完待续"], image="career_2026.jpg", accent="#E7B768",
          source="原创插画", credit="FZD Memory Archive"),
 
     # ---------------- JERSEYS ----------------
-    dict(id="jersey_2013", line="jersey", no="01", year="2013", date="2013", title="初登世界赛场",
-         subtitle="中国红 / 黑", caption="2013 · 初登世界赛场 · 中国红",
-         description="2013年，16岁的樊振东第一次站上世乒赛单打舞台。红色主场球衣、黑色短裤，青涩却敢打。那是他留给世界的第一帧。",
-         quote="第一次被世界看见，衣服也是红的。",
-         tags=["2013", "世乒赛", "中国红"], image="jersey_2013.jpg", accent="#E7B768",
-         source="原创球衣插画", credit="FZD Memory Archive", colorway="中国红 / 黑", fabric="轻量速干"),
-    dict(id="jersey_2016", line="jersey", no="02", year="2016", date="2016", title="萨尔布吕肯",
+    dict(id="jersey_2016", line="jersey", no="01", year="2016", date="2016", title="萨尔布吕肯",
          subtitle="蓝紫几何 / 荧光黄", caption="2016 · 萨尔布吕肯 · 蓝紫几何",
          description="2016年世界杯，樊振东穿着彩色几何纹样球衣在萨尔布吕肯夺冠。那一年的颜色很跳，像他横空出世的球风。",
          quote="颜色越跳，心越定。",
          tags=["2016", "世界杯", "蓝紫"], image="jersey_2016.jpg", accent="#F4C542",
          source="公开报道资料图", credit="新浪体育 / 仅课程学习使用", colorway="蓝紫 / 荧光黄", fabric="轻量速干"),
-    dict(id="jersey_2021", line="jersey", no="03", year="2021", date="2021", title="东京",
+    dict(id="jersey_2021", line="jersey", no="02", year="2021", date="2021", title="东京",
          subtitle="白 / 红", caption="2021 · 东京 · 白红战袍",
          description="东京奥运会，樊振东的白色领奖服与红白战袍一起被记住。男团金牌、男单银牌，那一届的白色很安静，也很重。",
          quote="白色很安静，故事很响。",
          tags=["2021", "东京", "白红"], image="jersey_2021.jpg", accent="#D24A4E",
-         source="原创球衣插画", credit="FZD Memory Archive", colorway="白 / 红", fabric="透气网眼"),
-    dict(id="jersey_2022", line="jersey", no="04", year="2022", date="2022", title="黑色龙纹",
+         source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者", colorway="白 / 红", fabric="透气网眼"),
+    dict(id="jersey_2022", line="jersey", no="03", year="2022", date="2022", title="黑色龙纹",
          subtitle="黑 / 粉紫", caption="2022 · 成都 · 黑色龙纹",
          description="2022年成都世乒赛，黑色底、粉紫龙纹的球衣成为主场记忆。龙纹盘在胸前，像把主场的声音穿在身上。",
          quote="龙纹在胸前，主场在身后。",
          tags=["2022", "成都", "黑紫"], image="jersey_2022.jpg", accent="#E7B768",
          source="公开报道资料图", credit="新浪体育 / 仅课程学习使用", colorway="黑 / 粉紫", fabric="弹力速干"),
-    dict(id="jersey_2023", line="jersey", no="05", year="2023", date="2023", title="蓝色客场",
+    dict(id="jersey_2023", line="jersey", no="04", year="2023", date="2023", title="蓝色客场",
          subtitle="深蓝 / 浅蓝", caption="2023 · 德班 · 蓝色客场",
          description="2023年德班世乒赛，蓝色渐变球衣陪着樊振东拿下男单冠军。蓝色是客场，也是他把比赛打成主场的一年。",
          quote="客场也可以打成主场。",
          tags=["2023", "德班", "蓝色"], image="jersey_2023.jpg", accent="#5D91EF",
          source="公开报道资料图", credit="新浪体育 / 仅课程学习使用", colorway="深蓝 / 浅蓝", fabric="轻量速干"),
-    dict(id="jersey_2024", line="jersey", no="06", year="2024", date="2024", title="巴黎",
+    dict(id="jersey_2024", line="jersey", no="05", year="2024", date="2024", title="巴黎",
          subtitle="中国红 / 金", caption="2024 · 巴黎 · 中国红 / 金",
          description="巴黎奥运会，红色龙纹球衣配黑金细节。男单决赛最后一分落地，红色成为那一届奥运会最醒目的记忆之一。",
          quote="最后一分落地，红色成为答案。",
          tags=["2024", "巴黎", "中国红"], image="jersey_2024.jpg", accent="#E7B768",
          source="公开报道资料图", credit="人民日报 / 仅课程学习使用", colorway="中国红 / 金", fabric="轻量速干"),
-    dict(id="jersey_2025", line="jersey", no="07", year="2025", date="2025", title="萨尔布吕肯",
+    dict(id="jersey_2025", line="jersey", no="06", year="2025", date="2025", title="萨尔布吕肯",
          subtitle="深蓝 / 白", caption="2025 · 萨尔布吕肯 · 深蓝俱乐部",
          description="2025年留洋赛季，萨尔布吕肯的深蓝俱乐部球衣。胸前的队徽和赞助商字样，是另一种职业生涯的注脚。",
          quote="换一件球衣，还是那个握拍的人。",
          tags=["2025", "德甲", "深蓝"], image="jersey_2025.jpg", accent="#8FC3FF",
-         source="原创球衣插画", credit="FZD Memory Archive", colorway="深蓝 / 白", fabric="俱乐部比赛服"),
+         source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者", colorway="深蓝 / 白", fabric="俱乐部比赛服"),
 
     # ---------------- PADDLES ----------------
     dict(id="paddle_2008", line="paddle", no="01", year="2008", date="2008", title="启蒙纯木",
@@ -143,12 +137,50 @@ ITEMS = [
          quote="拍子会旧，手感会新。",
          tags=["现在", "杜塞尔多夫", "继续"], image="paddle_2026.jpg", accent="#8FC3FF",
          source="原创球拍插画", credit="公开资料整理 / 仅课程学习使用", spec="FH Hurricane 3 Blue · BH Dignics 09C"),
+    dict(id="highlight_2016", line="highlight", no="01", year="2016", date="2016.10", title="世界杯首冠",
+         subtitle="萨尔布吕肯 / 第一个世界单打冠军", caption="2016 · 世界杯 · 首冠",
+         description="2016年男子世界杯，19岁的樊振东拿下职业生涯第一个世界三大赛单打冠军。少年成名，但真正的重量，从这一刻开始。",
+         quote="冠军不是终点，是下一次发球的起点。", tags=["2016", "世界杯", "首冠"],
+         image="career_2016.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2016.mp4"),
+    dict(id="highlight_2021", line="highlight", no="02", year="2021", date="2021.08", title="东京银牌",
+         subtitle="奥运单打 / 团体金牌", caption="2021 · 东京 · 从银牌再出发",
+         description="东京奥运会，樊振东拿到男单银牌，并与队友夺得男团金牌。那不是最完美的一届，却把他推到了更靠近顶峰的位置。",
+         quote="差一步，就把这一步走成下一段路。", tags=["2021", "东京", "奥运"],
+         image="career_2021.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2021.mp4"),
+    dict(id="highlight_2022", line="highlight", no="03", year="2022", date="2022.10", title="成都封王",
+         subtitle="世乒赛团体 / 关键分", caption="2022 · 成都 · 团体赛关键分",
+         description="成都世乒赛团体赛，樊振东在关键场次顶住压力。比分胶着的时候，他的选择依然简单：把下一板打得更实。",
+         quote="关键分不是赌，是练过一万次的选择。", tags=["2022", "成都", "团体"],
+         image="jersey_2022.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2022.mp4"),
+    dict(id="highlight_2023", line="highlight", no="04", year="2023", date="2023.05", title="德班封王",
+         subtitle="世乒赛男单 / 卫冕", caption="2023 · 德班 · 世乒赛男单冠军",
+         description="德班世乒赛，樊振东拿下男单冠军，完成世乒赛男单卫冕。反手拧拉、正手连续、相持中的那一下加速，成为这一年的注脚。",
+         quote="把每一板都打到位，结果自然会来。", tags=["2023", "德班", "世乒赛"],
+         image="jersey_2023.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2023.mp4"),
+    dict(id="highlight_2024", line="highlight", no="05", year="2024", date="2024.08.04", title="巴黎登顶",
+         subtitle="奥运男单 / 大满贯", caption="2024 · 巴黎 · 大满贯",
+         description="巴黎奥运会男单决赛，樊振东4比1战胜莫雷加德，拿下奥运男单金牌，成为世界乒坛又一位男子大满贯得主。",
+         quote="最后一分落地之前，不能停。", tags=["2024", "巴黎", "大满贯"],
+         image="career_2024.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2024.mp4"),
+    dict(id="highlight_2025", line="highlight", no="06", year="2025", date="2025.06", title="远行",
+         subtitle="德甲 / 萨尔布吕肯", caption="2025 · 德甲 · 另一种赛场",
+         description="2025年，樊振东加盟德国乒乓球甲级联赛萨尔布吕肯俱乐部。换一片球台，还是同一颗白球；在另一种联赛节奏里，他继续打球。",
+         quote="换一片球台，还是同一颗白球。", tags=["2025", "德甲", "萨尔布吕肯"],
+         image="jersey_2025.jpg", accent="#F5C96A", source="公开赛事照片", credit="仅课程学习使用 / 版权归原作者",
+         video="videos/highlight_2025.mp4"),
+
 ]
 
 LINES = {
     "career": dict(label="生涯", en="CAREER", accent="#E7B768", desc="从第一块球拍到巴黎，再到当下。"),
     "jersey": dict(label="球衣", en="JERSEY", accent="#D24A4E", desc="颜色会变，红色底色不变。"),
     "paddle": dict(label="球拍", en="PADDLE", accent="#59B89A", desc="从纯木到芳碳，手感一直在。"),
+    "highlight": dict(label="高光", en="HIGHLIGHTS", accent="#F5C96A", desc="用时间为线，重看每一个高光。"),
 }
 
 OUT_WEB = os.path.join(BASE, "web")
@@ -170,14 +202,14 @@ lines.append("")
 lines.append("export const MEMORIES: MemoryItem[] = [")
 for it in ITEMS:
     tags = "[" + ", ".join("'" + esc(t) + "'" for t in it["tags"]) + "]"
-    line = "MemoryLine.CAREER" if it["line"] == "career" else ("MemoryLine.JERSEY" if it["line"] == "jersey" else "MemoryLine.PADDLE")
+    line = "MemoryLine.CAREER" if it["line"] == "career" else ("MemoryLine.JERSEY" if it["line"] == "jersey" else ("MemoryLine.HIGHLIGHT" if it["line"] == "highlight" else "MemoryLine.PADDLE"))
     lines.append("  new MemoryItem(")
     lines.append(f"    '{esc(it['id'])}', {line}, '{esc(it['no'])}', '{esc(it['year'])}', '{esc(it['date'])}',")
     lines.append(f"    '{esc(it['title'])}', '{esc(it['subtitle'])}', '{esc(it['caption'])}',")
     lines.append(f"    '{esc(it['description'])}', '{esc(it['quote'])}', {tags},")
     lines.append(f"    $r('app.media.{it['image'][:-4]}'), '{it['accent']}',")
     lines.append(f"    '{esc(it.get('colorway', ''))}', '{esc(it.get('fabric', ''))}', '{esc(it.get('spec', ''))}',")
-    lines.append(f"    '{esc(it['source'])}', '{esc(it['credit'])}'")
+    lines.append(f"    '{esc(it['source'])}', '{esc(it['credit'])}', '{esc(it.get('video', ''))}'")
     lines.append("  ),")
 lines.append("];")
 lines.append("")
@@ -193,3 +225,4 @@ with open(os.path.join(OUT_ETS, "MemoryData.ets"), "w", encoding="utf-8") as f:
     f.write("\n".join(lines))
 
 print("items:", len(ITEMS))
+

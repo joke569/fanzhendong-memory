@@ -1,12 +1,12 @@
-{
+﻿{
   "string": [
     {
       "name": "module_desc",
-      "value": "樊振东 · 三线回忆录"
+      "value": "樊振东"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "樊振东生涯、球衣与球拍的数字记忆档案"
+      "value": "樊振东：生涯、球衣、球拍与高光"
     },
     {
       "name": "EntryAbility_label",
@@ -14,3 +14,5 @@
     }
   ]
 }
+
+

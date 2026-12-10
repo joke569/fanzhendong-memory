@@ -44,7 +44,7 @@ struct DetailPage {
     } else {
       state.favorites.push(this.item.id);
       this.isFav = true;
-      promptAction.showToast({ message: '已收藏这段回忆', duration: 1400 });
+      promptAction.showToast({ message: '已收藏', duration: 1400 });
     }
     await MemoryStore.saveState(state);
   }
@@ -52,7 +52,7 @@ struct DetailPage {
   async saveNote(): Promise<void> {
     await MemoryStore.saveNote(this.item.id, this.note);
     this.status = '已保存';
-    promptAction.showToast({ message: '手记已保存', duration: 1400 });
+    promptAction.showToast({ message: '笔记已保存', duration: 1400 });
   }
 
   private step(delta: number): void {
@@ -160,6 +160,18 @@ struct DetailPage {
                 .objectFit(ImageFit.Cover)
                 .borderRadius(30)
 
+              if (this.item.video.length > 0) {
+                Video({ src: $rawfile(this.item.video) })
+                  .width('100%')
+                  .height(360)
+                  .objectFit(ImageFit.Cover)
+                  .borderRadius(30)
+                  .autoPlay(true)
+                  .muted(true)
+                  .loop(true)
+                  .controls(false)
+              }
+
               Column()
                 .width('100%')
                 .height(360)
@@ -237,7 +249,7 @@ struct DetailPage {
 
               Column() {
                 Row() {
-                  Text('我的回忆手记')
+                  Text('我的笔记')
                     .fontSize(12)
                     .fontColor('#D9F6F2E9')
                   Blank()
@@ -266,7 +278,7 @@ struct DetailPage {
                   })
 
                 Row({ space: 8 }) {
-                  Text('保存手记')
+                  Text('保存笔记')
                     .fontSize(11)
                     .fontWeight(FontWeight.Bold)
                     .fontColor('#1A1207')
@@ -340,4 +352,6 @@ struct DetailPage {
     .backgroundColor('#06070C')
   }
 }
+
+
 

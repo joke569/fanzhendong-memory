@@ -1,4 +1,4 @@
-import { MemoryLine, lineLabel, lineEn } from '../model/MemoryModels';
+﻿import { MemoryLine, lineLabel, lineEn } from '../model/MemoryModels';
 
 @Component
 export struct LineDock {
@@ -38,12 +38,13 @@ export struct LineDock {
   }
 
   build() {
-    Row({ space: 6 }) {
+    Row({ space: 3 }) {
       this.DockItem('career', '01', '生涯', 'CAREER')
       this.DockItem('jersey', '02', '球衣', 'JERSEY')
       this.DockItem('paddle', '03', '球拍', 'PADDLE')
+      this.DockItem('highlight', '04', '高光', 'HIGHLIGHTS')
     }
-    .width('92%')
+    .width('96%')
     .height(70)
     .padding(6)
     .borderRadius(28)
@@ -53,3 +54,4 @@ export struct LineDock {
     .shadow({ radius: 30, color: '#66000000', offsetX: 0, offsetY: 16 })
   }
 }
+

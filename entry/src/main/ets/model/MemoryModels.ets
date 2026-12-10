@@ -1,7 +1,8 @@
-export enum MemoryLine {
+﻿export enum MemoryLine {
   CAREER = 'career',
   JERSEY = 'jersey',
-  PADDLE = 'paddle'
+  PADDLE = 'paddle',
+  HIGHLIGHT = 'highlight'
 }
 
 export class MemoryItem {
@@ -23,11 +24,12 @@ export class MemoryItem {
   spec: string;
   source: string;
   credit: string;
+  video: string;
 
   constructor(id: string, line: MemoryLine, no: string, year: string, date: string, title: string,
     subtitle: string, caption: string, description: string, quote: string, tags: string[],
     image: Resource, accent: string, colorway: string, fabric: string, spec: string,
-    source: string, credit: string) {
+    source: string, credit: string, video: string) {
     this.id = id;
     this.line = line;
     this.no = no;
@@ -46,6 +48,7 @@ export class MemoryItem {
     this.spec = spec;
     this.source = source;
     this.credit = credit;
+    this.video = video;
   }
 }
 
@@ -55,6 +58,9 @@ export function lineLabel(line: MemoryLine): string {
   }
   if (line === MemoryLine.JERSEY) {
     return '球衣';
+  }
+  if (line === MemoryLine.HIGHLIGHT) {
+    return '高光';
   }
   return '球拍';
 }
@@ -66,6 +72,9 @@ export function lineEn(line: MemoryLine): string {
   if (line === MemoryLine.JERSEY) {
     return 'JERSEY';
   }
+  if (line === MemoryLine.HIGHLIGHT) {
+    return 'HIGHLIGHTS';
+  }
   return 'PADDLE';
 }
 
@@ -75,6 +84,9 @@ export function lineAccent(line: MemoryLine): string {
   }
   if (line === MemoryLine.JERSEY) {
     return '#D24A4E';
+  }
+  if (line === MemoryLine.HIGHLIGHT) {
+    return '#F5C96A';
   }
   return '#59B89A';
 }
@@ -110,3 +122,5 @@ export class MemoryState {
     }
   }
 }
+
+

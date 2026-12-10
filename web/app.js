@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const ITEMS = window.MEMORIES || [];
   const LINES = window.LINES || {};
   const STORE_KEY = 'fzd_memory_v1';
@@ -200,7 +200,7 @@
       showToast('已取消收藏');
     } else {
       state.favorites.add(id);
-      showToast('已收藏这段回忆');
+      showToast('已收藏');
     }
     save();
     favBtn.classList.toggle('active', state.favorites.has(currentId));
@@ -287,14 +287,14 @@
   function openSettings() {
     $('#motionToggle').checked = state.reduceMotion;
     const visited = state.visited.size;
-    $('#journeyCount').textContent = `${visited} / 22`;
-    $('#journeyBar').style.width = `${Math.min(100, visited / 22 * 100)}%`;
+    $('#journeyCount').textContent = `${visited} / ${ITEMS.length}`;
+    $('#journeyBar').style.width = `${Math.min(100, visited / ITEMS.length * 100)}%`;
     $('#journeyHint').textContent = visited >= 10
       ? '已解锁 · 巴黎的金色雨'
-      : '继续探索，解锁隐藏回忆。';
+      : '继续探索，解锁隐藏内容。';
     const achievements = [];
     if (visited >= 10) achievements.push('巴黎的金色雨');
-    if (state.favorites.size >= 5) achievements.push('三线收藏家');
+    if (state.favorites.size >= 5) achievements.push('全线收藏家');
     $('#achievementText').textContent = achievements.length
       ? '成就：' + achievements.join(' · ')
       : '';
@@ -417,7 +417,7 @@
   app.classList.toggle('reduce-motion', state.reduceMotion);
   buildFilmstrip();
   const startItem = ITEMS.find(i => i.id === state.lastId) || ITEMS[0];
-  state.activeLine = ['career', 'jersey', 'paddle'].includes(state.activeLine) ? state.activeLine : 'all';
+  state.activeLine = ['career', 'jersey', 'paddle', 'highlight'].includes(state.activeLine) ? state.activeLine : 'all';
   filtered = state.activeLine === 'all' ? ITEMS.slice() : ITEMS.filter(i => i.line === state.activeLine);
   if (!filtered.length) { filtered = ITEMS.slice(); state.activeLine = 'all'; }
   $$('.dock-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.line === state.activeLine));
@@ -432,7 +432,7 @@
   try {
     const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
     const params = new URLSearchParams(hash);
-    if (params.get('tab') && ['career', 'jersey', 'paddle', 'all'].includes(params.get('tab'))) {
+    if (params.get('tab') && ['career', 'jersey', 'paddle', 'highlight', 'all'].includes(params.get('tab'))) {
       setFilter(params.get('tab'));
     }
     if (params.get('item')) {
@@ -463,4 +463,6 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
 })();
+
+
 

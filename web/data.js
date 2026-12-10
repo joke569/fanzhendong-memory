@@ -197,7 +197,7 @@ window.MEMORIES = [
     "title": "当下",
     "subtitle": "杜塞尔多夫 · 未完待续",
     "caption": "2026 · 杜塞尔多夫 · 未完待续",
-    "description": "2026年，樊振东转会杜塞尔多夫，继续在球台前。故事没有结束，只是进入下一页。对回忆录来说，当下不是终点，而是正在发生的回忆。",
+    "description": "2026年，樊振东转会杜塞尔多夫，继续在球台前。故事没有结束，只是进入下一页。对这段记录来说，当下不是终点，而是正在发生的故事。",
     "quote": "当下不是终点，是正在发生的回忆。",
     "tags": [
       "当下",
@@ -210,32 +210,9 @@ window.MEMORIES = [
     "credit": "FZD Memory Archive"
   },
   {
-    "id": "jersey_2013",
-    "line": "jersey",
-    "no": "01",
-    "year": "2013",
-    "date": "2013",
-    "title": "初登世界赛场",
-    "subtitle": "中国红 / 黑",
-    "caption": "2013 · 初登世界赛场 · 中国红",
-    "description": "2013年，16岁的樊振东第一次站上世乒赛单打舞台。红色主场球衣、黑色短裤，青涩却敢打。那是他留给世界的第一帧。",
-    "quote": "第一次被世界看见，衣服也是红的。",
-    "tags": [
-      "2013",
-      "世乒赛",
-      "中国红"
-    ],
-    "image": "jersey_2013.jpg",
-    "accent": "#E7B768",
-    "source": "原创球衣插画",
-    "credit": "FZD Memory Archive",
-    "colorway": "中国红 / 黑",
-    "fabric": "轻量速干"
-  },
-  {
     "id": "jersey_2016",
     "line": "jersey",
-    "no": "02",
+    "no": "01",
     "year": "2016",
     "date": "2016",
     "title": "萨尔布吕肯",
@@ -258,7 +235,7 @@ window.MEMORIES = [
   {
     "id": "jersey_2021",
     "line": "jersey",
-    "no": "03",
+    "no": "02",
     "year": "2021",
     "date": "2021",
     "title": "东京",
@@ -273,15 +250,15 @@ window.MEMORIES = [
     ],
     "image": "jersey_2021.jpg",
     "accent": "#D24A4E",
-    "source": "原创球衣插画",
-    "credit": "FZD Memory Archive",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
     "colorway": "白 / 红",
     "fabric": "透气网眼"
   },
   {
     "id": "jersey_2022",
     "line": "jersey",
-    "no": "04",
+    "no": "03",
     "year": "2022",
     "date": "2022",
     "title": "黑色龙纹",
@@ -304,7 +281,7 @@ window.MEMORIES = [
   {
     "id": "jersey_2023",
     "line": "jersey",
-    "no": "05",
+    "no": "04",
     "year": "2023",
     "date": "2023",
     "title": "蓝色客场",
@@ -327,7 +304,7 @@ window.MEMORIES = [
   {
     "id": "jersey_2024",
     "line": "jersey",
-    "no": "06",
+    "no": "05",
     "year": "2024",
     "date": "2024",
     "title": "巴黎",
@@ -350,7 +327,7 @@ window.MEMORIES = [
   {
     "id": "jersey_2025",
     "line": "jersey",
-    "no": "07",
+    "no": "06",
     "year": "2025",
     "date": "2025",
     "title": "萨尔布吕肯",
@@ -365,8 +342,8 @@ window.MEMORIES = [
     ],
     "image": "jersey_2025.jpg",
     "accent": "#8FC3FF",
-    "source": "原创球衣插画",
-    "credit": "FZD Memory Archive",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
     "colorway": "深蓝 / 白",
     "fabric": "俱乐部比赛服"
   },
@@ -479,6 +456,138 @@ window.MEMORIES = [
     "source": "原创球拍插画",
     "credit": "公开资料整理 / 仅课程学习使用",
     "spec": "FH Hurricane 3 Blue · BH Dignics 09C"
+  },
+  {
+    "id": "highlight_2016",
+    "line": "highlight",
+    "no": "01",
+    "year": "2016",
+    "date": "2016.10",
+    "title": "世界杯首冠",
+    "subtitle": "萨尔布吕肯 / 第一个世界单打冠军",
+    "caption": "2016 · 世界杯 · 首冠",
+    "description": "2016年男子世界杯，19岁的樊振东拿下职业生涯第一个世界三大赛单打冠军。少年成名，但真正的重量，从这一刻开始。",
+    "quote": "冠军不是终点，是下一次发球的起点。",
+    "tags": [
+      "2016",
+      "世界杯",
+      "首冠"
+    ],
+    "image": "career_2016.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2016.mp4"
+  },
+  {
+    "id": "highlight_2021",
+    "line": "highlight",
+    "no": "02",
+    "year": "2021",
+    "date": "2021.08",
+    "title": "东京银牌",
+    "subtitle": "奥运单打 / 团体金牌",
+    "caption": "2021 · 东京 · 从银牌再出发",
+    "description": "东京奥运会，樊振东拿到男单银牌，并与队友夺得男团金牌。那不是最完美的一届，却把他推到了更靠近顶峰的位置。",
+    "quote": "差一步，就把这一步走成下一段路。",
+    "tags": [
+      "2021",
+      "东京",
+      "奥运"
+    ],
+    "image": "career_2021.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2021.mp4"
+  },
+  {
+    "id": "highlight_2022",
+    "line": "highlight",
+    "no": "03",
+    "year": "2022",
+    "date": "2022.10",
+    "title": "成都封王",
+    "subtitle": "世乒赛团体 / 关键分",
+    "caption": "2022 · 成都 · 团体赛关键分",
+    "description": "成都世乒赛团体赛，樊振东在关键场次顶住压力。比分胶着的时候，他的选择依然简单：把下一板打得更实。",
+    "quote": "关键分不是赌，是练过一万次的选择。",
+    "tags": [
+      "2022",
+      "成都",
+      "团体"
+    ],
+    "image": "jersey_2022.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2022.mp4"
+  },
+  {
+    "id": "highlight_2023",
+    "line": "highlight",
+    "no": "04",
+    "year": "2023",
+    "date": "2023.05",
+    "title": "德班封王",
+    "subtitle": "世乒赛男单 / 卫冕",
+    "caption": "2023 · 德班 · 世乒赛男单冠军",
+    "description": "德班世乒赛，樊振东拿下男单冠军，完成世乒赛男单卫冕。反手拧拉、正手连续、相持中的那一下加速，成为这一年的注脚。",
+    "quote": "把每一板都打到位，结果自然会来。",
+    "tags": [
+      "2023",
+      "德班",
+      "世乒赛"
+    ],
+    "image": "jersey_2023.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2023.mp4"
+  },
+  {
+    "id": "highlight_2024",
+    "line": "highlight",
+    "no": "05",
+    "year": "2024",
+    "date": "2024.08.04",
+    "title": "巴黎登顶",
+    "subtitle": "奥运男单 / 大满贯",
+    "caption": "2024 · 巴黎 · 大满贯",
+    "description": "巴黎奥运会男单决赛，樊振东4比1战胜莫雷加德，拿下奥运男单金牌，成为世界乒坛又一位男子大满贯得主。",
+    "quote": "最后一分落地之前，不能停。",
+    "tags": [
+      "2024",
+      "巴黎",
+      "大满贯"
+    ],
+    "image": "career_2024.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2024.mp4"
+  },
+  {
+    "id": "highlight_2025",
+    "line": "highlight",
+    "no": "06",
+    "year": "2025",
+    "date": "2025.06",
+    "title": "远行",
+    "subtitle": "德甲 / 萨尔布吕肯",
+    "caption": "2025 · 德甲 · 另一种赛场",
+    "description": "2025年，樊振东加盟德国乒乓球甲级联赛萨尔布吕肯俱乐部。换一片球台，还是同一颗白球；在另一种联赛节奏里，他继续打球。",
+    "quote": "换一片球台，还是同一颗白球。",
+    "tags": [
+      "2025",
+      "德甲",
+      "萨尔布吕肯"
+    ],
+    "image": "jersey_2025.jpg",
+    "accent": "#F5C96A",
+    "source": "公开赛事照片",
+    "credit": "仅课程学习使用 / 版权归原作者",
+    "video": "videos/highlight_2025.mp4"
   }
 ];
 window.LINES = {
@@ -499,5 +608,11 @@ window.LINES = {
     "en": "PADDLE",
     "accent": "#59B89A",
     "desc": "从纯木到芳碳，手感一直在。"
+  },
+  "highlight": {
+    "label": "高光",
+    "en": "HIGHLIGHTS",
+    "accent": "#F5C96A",
+    "desc": "用时间为线，重看每一个高光。"
   }
 };

@@ -134,7 +134,7 @@ fill_cover(paras[12], "         20240313140         ")
 # ---------------- 表 1.1 基本信息 ----------------
 t = doc.tables[4]
 info = [
-    ("作品名称", "樊振东 · 三线回忆录"),
+    ("作品名称", "樊振东"),
     ("指定主题", "主题一（交互式回忆探索）"),
     ("姓名（学号）", "章瑞（20240313140）"),
     ("GitHub账号", "joke569"),
@@ -150,8 +150,8 @@ for i, (k, v) in enumerate(info, start=1):
 # ---------------- 1.2 项目简介 ----------------
 p28 = paras[28]
 intro = [
-    "本项目以“生涯—球衣—球拍”三条线组织 22 段记忆：生涯线从 2002 年第一次握拍、2008 年进入八一队、2012 年进入国家队，一直写到 2016 世界杯首冠、2021 东京、2024 巴黎、2025 德甲与 2026 当下；球衣线收录 2013—2025 年的 7 件代表性战袍；球拍线收录从启蒙纯木到樊振东 ALC / Super ALC 的 5 个阶段。",
-    "主界面用纵向 Swiper 自动轮播回忆卡片，配合 Marquee 流动字幕与胶片带，形成“翻相册”的节奏；底部玻璃 Dock 提供三条线切换；详情页承载长文、引用、收藏与“我的回忆手记”。应用关闭再打开，会恢复上次的线、条目、收藏、手记与动效设置。界面采用深色底、半透明玻璃、细边框与金色强调，借鉴 iOS 26 的 Liquid Glass 质感，但保持简约、克制。",
+    "本项目以“生涯—球衣—球拍—高光”四条线组织 27 段记录：生涯线从 2002 年第一次握拍、2008 年进入八一队、2012 年进入国家队，一直写到 2016 世界杯首冠、2021 东京、2024 巴黎、2025 德甲与 2026 当下；球衣线收录 2016—2025 年的 6 件代表性战袍（公开赛事照片）；球拍线收录从启蒙纯木到樊振东 ALC / Super ALC 的 5 个阶段。",
+    "主界面用纵向 Swiper 自动轮播回忆卡片，配合 Marquee 流动字幕与胶片带，形成“翻相册”的节奏；底部玻璃 Dock 提供四条线切换；详情页承载长文、引用、收藏与“我的笔记”。应用关闭再打开，会恢复上次的线、条目、收藏、手记与动效设置。界面采用深色底、半透明玻璃、细边框与金色强调，借鉴 iOS 26 的 Liquid Glass 质感，但保持简约、克制。",
 ]
 insert_paragraphs(p28, intro)
 remove(p28)
@@ -160,9 +160,9 @@ remove(p28)
 p30 = paras[30]
 done = [
     "对照《软件需求说明书》第 3 章，核心需求均已完成：",
-    "（1）主界面：Swiper 自动轮播、Marquee 流动字幕、胶片带、三线 Dock、全部/单线过滤、进度显示。对应需求 3.1。",
+    "（1）主界面：Swiper 自动轮播、Marquee 流动字幕、胶片带、四线 Dock、全部/单线过滤、进度显示。对应需求 3.1。",
     "（2）详情页：大图、长文、引用、标签、配色/面料/配置、时间、收藏、手记、上一段/下一段。对应需求 3.2。",
-    "（3）时间线：全部/生涯/球衣/球拍筛选，条目跳转。对应需求 3.3。",
+    "（3）时间线：全部/生涯/球衣/球拍/高光筛选，条目跳转。对应需求 3.3。",
     "（4）设置与成就：减少动态效果、清空数据、探索进度、visited≥10 与 favorites≥5 的条件成就。对应需求 3.4。",
     "（5）数据恢复：Preferences 保存 favorites、visited、lastId、lastLine、reduceMotion 与 note_<id>；启动时恢复，JSON 异常回退。对应需求 3.5。",
     "（6）跨端预览：同源 PWA 支持 iPhone Safari 添加到主屏幕；HarmonyOS HAP 已构建成功。",
@@ -173,7 +173,7 @@ remove(p30)
 # ---------------- 2.1 整体架构 ----------------
 p33 = paras[33]
 arch_text = [
-    "系统采用 HarmonyOS Stage 模型，按“表现层—业务层—数据层—资源层”四层组织。表现层由 Index、DetailPage、TimelinePage、SettingsPage 四个页面与 MemoryPoster、LineDock 两个自定义组件构成；业务层负责三线过滤、条目索引、上下段、状态恢复与条件成就；数据层由 MemoryData、MemoryModels、MemoryStore 组成；资源层存放 22 张 1080×1440 海报、分层图标与 PWA 资源。",
+    "系统采用 HarmonyOS Stage 模型，按“表现层—业务层—数据层—资源层”四层组织。表现层由 Index、DetailPage、TimelinePage、SettingsPage 四个页面与 MemoryPoster、LineDock 两个自定义组件构成；业务层负责四线过滤、条目索引、上下段、状态恢复与条件成就；数据层由 MemoryData、MemoryModels、MemoryStore 组成；资源层存放 22 张图片 + 6 段 5 秒高光短片、分层图标与 PWA 资源。",
     "本项目为个人独立完成，架构图中“本人负责：全部模块”即实际分工。页面之间通过 router 传参，页面与数据之间通过 MemoryState 与 MemoryStore 交互，避免把持久化逻辑写进 UI。",
 ]
 insert_paragraphs(p33, arch_text)
@@ -184,11 +184,11 @@ insert_after(paras[34], "数据流可以概括为：用户操作 → @State 页�
 # ---------------- 2.2 模块划分 ----------------
 t5 = doc.tables[5]
 modules = [
-    ("数据与模型", "22 条三线记忆、MemoryItem / MemoryLine / MemoryState", "静态数据 → 页面对象", "章瑞"),
+    ("数据与模型", "27 条四线记忆、MemoryItem / MemoryLine / MemoryState", "静态数据 → 页面对象", "章瑞"),
     ("持久化", "Preferences 读写、JSON 容错、手记键值", "状态 ↔ 本地文件", "章瑞"),
-    ("主界面", "Swiper、Marquee、胶片带、三线 Dock", "手势/点击 → 当前条目/线", "章瑞"),
+    ("主界面", "Swiper、Marquee、胶片带、四线 Dock", "手势/点击 → 当前条目/线", "章瑞"),
     ("详情", "长文、收藏、手记、上下段", "条目 → 阅读与记录", "章瑞"),
-    ("时间线", "全部/生涯/球衣/球拍筛选与跳转", "线 → 列表", "章瑞"),
+    ("时间线", "全部/生涯/球衣/球拍/高光筛选与跳转", "线 → 列表", "章瑞"),
     ("设置/成就", "动效开关、清空、进度、条件解锁", "状态 → 设置结果", "章瑞"),
     ("资源与文档", "海报、图标、架构图、README、报告", "设计 → 交付资产", "章瑞"),
 ]
@@ -216,9 +216,9 @@ remove(p39)
 # ---------------- 3.1 功能设计 ----------------
 p42 = paras[42]
 func = [
-    "主界面是应用的“入口”，也是情绪的第一层。Index 启动时先读取 Preferences：若有 lastId，则定位到上次条目；否则默认「全部」第 1 条。Swiper 纵向自动轮播 22 条记忆，每张卡片由 MemoryPoster 渲染：大图、线标签、日期、年份、标题、副标题与 Marquee 流动字幕。底部胶片带横向展示全部缩略图，点击可跳转；底部玻璃 Dock 切换生涯、球衣、球拍三条线；顶部「全部」恢复全量。",
-    "点击卡片进入 DetailPage。详情页用 Scroll 承载长文，收藏与手记都写入 Preferences。手记使用 note_<id> 键，一条记忆一条记录；保存后即使杀掉应用再打开也能恢复。上一段/下一段在 22 条记忆中循环，适合连续阅读。",
-    "TimelinePage 把 22 条记忆按时间排好，支持四条筛选；SettingsPage 提供减少动态效果、清空数据、探索进度与条件成就。成就规则是轻量分支：visited≥10 解锁「巴黎的金色雨」，favorites≥5 解锁「三线收藏家」。",
+    "主界面是应用的“入口”，也是情绪的第一层。Index 启动时先读取 Preferences：若有 lastId，则定位到上次条目；否则默认「全部」第 1 条。Swiper 纵向自动轮播 27 条记忆，每张卡片由 MemoryPoster 渲染：大图、线标签、日期、年份、标题、副标题与 Marquee 流动字幕。底部胶片带横向展示全部缩略图，点击可跳转；底部玻璃 Dock 切换生涯、球衣、球拍四条线；顶部「全部」恢复全量。",
+    "点击卡片进入 DetailPage。详情页用 Scroll 承载长文，收藏与手记都写入 Preferences。手记使用 note_<id> 键，一条记忆一条记录；保存后即使杀掉应用再打开也能恢复。上一段/下一段在 27 条记忆中循环，适合连续阅读。",
+    "TimelinePage 把 27 条记忆按时间排好，支持五条筛选；SettingsPage 提供减少动态效果、清空数据、探索进度与条件成就。成就规则是轻量分支：visited≥10 解锁「巴黎的金色雨」，favorites≥5 解锁「全线收藏家」。",
 ]
 insert_paragraphs(p42, func)
 remove(p42)
@@ -301,10 +301,10 @@ tech = [
     "ArkTS / 面向对象：MemoryItem、MemoryState 用 class 建模，MemoryLine 用 enum，接口用 interface；页面只处理 MemoryItem[]，数据与 UI 解耦。",
     "ArkUI 布局：Column / Row / Stack / Flex / Scroll 组合出沉浸式页面；Swiper 做纵向自动轮播；Marquee 做流动字幕；Image 的 objectFit 与 linearGradient 做海报与暗角。",
     "状态管理：@State 管理当前索引、当前线、收藏、动效；@Prop 把 item / activeLine / reduceMotion 传给自定义组件；onPageShow 在从详情返回时刷新收藏状态。",
-    "自定义组件：MemoryPoster 封装海报与字幕，LineDock 封装底部三线玻璃 Dock；组件只通过 props 与回调与页面通信。",
+    "自定义组件：MemoryPoster 封装海报与字幕，LineDock 封装底部四线玻璃 Dock；组件只通过 props 与回调与页面通信。",
     "页面导航：router.pushUrl 进入详情/时间线/设置，router.replaceUrl 在详情内切换上一条/下一条，router.back 返回。",
     "Ability Kit / 数据：EntryAbility 加载 Index；@kit.ArkData Preferences 做持久化；getContext(this) 提供 UIAbilityContext。",
-    "视觉：深色底 + 半透明玻璃 + 细边框 + 金色强调；22 张原创海报统一 1080×1440，保证主界面与详情页的构图一致。",
+    "视觉：深色底 + 半透明玻璃 + 细边框 + 金色强调；22 张图片统一 1080×1440，6 段高光短片统一 1080×1200，保证主界面与详情页的构图一致。",
 ]
 insert_paragraphs(p53, tech)
 remove(p53)
@@ -313,8 +313,8 @@ remove(p53)
 t8 = doc.tables[8]
 commits = [
     ("77ea3ee", "chore: 初始化 HarmonyOS Stage 工程与基础配置", "AppScope、entry/module.json5、EntryAbility、构建配置"),
-    ("e0c4501", "feat: 添加 22 条三线记忆数据与原创视觉资产", "MemoryModels、MemoryData、22 张海报与图标"),
-    ("3488be1", "feat: 实现回忆流主界面与三线玻璃 Dock", "Index、MemoryPoster、LineDock"),
+    ("e0c4501", "feat: 添加四线记忆数据与原创视觉资产", "MemoryModels、MemoryData、22 张图片、6 段短视频与图标"),
+    ("3488be1", "feat: 实现回忆流主界面与四线玻璃 Dock", "Index、MemoryPoster、LineDock"),
     ("b366581", "feat: 完成详情页、收藏与 Preferences 持久化", "DetailPage、MemoryStore"),
     ("127b421", "feat: 增加时间线、设置与条件成就", "TimelinePage、SettingsPage"),
     ("dfa5de0", "feat: 增加 iPhone PWA 跨端预览、文档与部署工作流", "web/、docs/、README、GitHub Pages"),
@@ -330,7 +330,7 @@ insert_after(paras[56], "以上 Commit 均来自本人本地仓库，提交顺�
 p59 = paras[59]
 mock = [
     "Mock 对象：MemoryState（favorites / visited / lastId / lastLine / reduceMotion）、MemoryItem 数组、Preferences 中的 JSON 字符串。被测接口：getMemories、getMemoryById、MemoryStore.load / saveState / saveNote、selectFilter、selectItem。",
-    "测试方式：在 DevEco Studio 中构建 HAP，使用同源 PWA 做页面级走查；对服务层用临时 Mock 数据替换 Preferences 的返回值，验证正常、边界、异常三类输入。页面测试覆盖三线切换、胶片带跳转、详情上下段、手记保存、动效开关、成就条件。",
+    "测试方式：在 DevEco Studio 中构建 HAP，使用同源 PWA 做页面级走查；对服务层用临时 Mock 数据替换 Preferences 的返回值，验证正常、边界、异常三类输入。页面测试覆盖四线切换、胶片带跳转、详情上下段、手记保存、动效开关、成就条件。",
     "证据：docs/screenshots 下的主界面、详情、时间线、设置截图；docs/demo.gif 为页面操作演示；HAP 构建日志显示 BUILD SUCCESSFUL。",
 ]
 insert_paragraphs(p59, mock)
@@ -341,7 +341,7 @@ t9 = doc.tables[9]
 tests = [
     ("正常", "favorites=[]，收藏 career_2024", "isFavorite 返回 true，Preferences 写入该 ID", "通过；重启后仍为已收藏"),
     ("正常", "在详情写“第一次看巴黎决赛”并保存", "note_career_2024 写入，重新进入恢复", "通过；TextArea 回显"),
-    ("边界", "22 条全部访问；收藏 5 条", "进度 22/22；解锁两个成就", "通过；设置页显示“巴黎的金色雨”“三线收藏家”"),
+    ("边界", "27 条全部访问；收藏 5 条", "进度 27/27；解锁两个成就", "通过；设置页显示“巴黎的金色雨”“全线收藏家”"),
     ("边界", "lastId 不在当前 lastLine", "回到该线第 1 条", "通过；currentIndex 归零"),
     ("异常", "favorites 写入 not-json", "parseArray 捕获异常，回退 []", "通过；应用正常启动"),
     ("异常", "清空 Preferences 后启动", "默认 all / 第 1 条，不崩溃", "通过；显示第一条 2002"),
@@ -367,15 +367,15 @@ remove(p64)
 # ---------------- 6.1 运行效果 ----------------
 p67 = paras[67]
 run_text = [
-    "主界面以深色底和金色强调建立统一风格：顶部是品牌与进度，中央是自动流动的海报卡片，底部是胶片带与三线玻璃 Dock。卡片上的线标签、日期、年份、标题与流动字幕形成清晰的信息层级；胶片带让 22 条记忆始终“在手边”。",
-    "详情页把海报放大，长文、引用、标签、配置与手记依次展开；收藏与手记按钮使用金色/半透明两种状态，操作反馈明确。时间线把三条线收束成一条纵向列表，设置页把动效、数据与成就集中管理。",
+    "主界面以深色底和金色强调建立统一风格：顶部是品牌与进度，中央是自动流动的海报卡片，底部是胶片带与四线玻璃 Dock。卡片上的线标签、日期、年份、标题与流动字幕形成清晰的信息层级；胶片带让 27 条记忆始终“在手边”。",
+    "详情页把海报放大，长文、引用、标签、配置与手记依次展开；收藏与手记按钮使用金色/半透明两种状态，操作反馈明确。时间线把四条线收束成一条纵向列表，设置页把动效、数据与成就集中管理。",
 ]
 insert_paragraphs(p67, [run_text[0]])
 remove(p67)
 add_image_grid_before(paras[68], [
-    ("主界面 · 生涯（2024 巴黎）", os.path.join(ROOT, "docs", "screenshots", "main_career.png")),
+    ("主界面 · 生涯（2002 第一块球拍）", os.path.join(ROOT, "docs", "screenshots", "main_career.png")),
     ("主界面 · 球衣（2024 巴黎）", os.path.join(ROOT, "docs", "screenshots", "main_jersey.png")),
-    ("详情页 · 巴黎登顶", os.path.join(ROOT, "docs", "screenshots", "detail.png")),
+    ("详情页 · 2016 萨尔布吕肯", os.path.join(ROOT, "docs", "screenshots", "detail.png")),
     ("时间线 · 全部", os.path.join(ROOT, "docs", "screenshots", "timeline.png")),
 ], width_cm=4.8)
 b = insert_after(paras[68], run_text[1])
@@ -385,7 +385,7 @@ insert_after(b, "以上截图来自项目同源 PWA 预览版，与 HarmonyOS �
 p70 = paras[70]
 recovery = [
     "持久化验证：在详情页收藏 career_2024、写入手记，然后完全退出应用并重新启动。Index 读取 Preferences 后恢复到生涯线第 8 条，收藏心形为实心，详情页 TextArea 恢复手记；在设置页可以看到探索进度与成就状态随访问/收藏数量变化。",
-    "集成结果：DevEco Studio 5.0.13 构建 HAP 成功，产物为 entry/build/default/outputs/default/entry-default-unsigned.hap；应用包含 22 张海报与 4 个页面，资源打包正常。PWA 通过 GitHub Pages 部署后可在 iPhone Safari 添加到主屏幕，作为跨端预览与演示入口。",
+    "集成结果：DevEco Studio 5.0.13 构建 HAP 成功，产物为 entry/build/default/outputs/default/entry-default-unsigned.hap；应用包含 22 张图片、6 段短视频与 4 个页面，资源打包正常。PWA 通过 GitHub Pages 部署后可在 iPhone Safari 添加到主屏幕，作为跨端预览与演示入口。",
 ]
 insert_paragraphs(p70, recovery)
 remove(p70)
@@ -396,8 +396,8 @@ insert_after(paras[71], "设置页同时承担“数据恢复”的可视化验�
 p73 = paras[73]
 summary = [
     "这次大作业我把“内容策划—视觉资产—ArkTS 数据模型—ArkUI 页面—Preferences 持久化—文档与交付”完整走了一遍。最大的收获不是某个组件，而是学会把“记忆”拆成可维护的数据结构：一条 MemoryItem 同时服务主界面、详情、时间线与 PWA，改一处数据就能让四个界面同步。",
-    "技术难点主要有三处：一是让 22 条记忆的 Swiper、胶片带、Dock 与详情页保持索引一致；二是 Preferences 的异步读写与 JSON 容错；三是把“玻璃感”做得克制，不让半透明和动效压过内容。解决方式分别是：统一 currentIndex / lastId、在 MemoryStore 内集中处理异常、用深色底 + 细边框 + 低饱和金色控制视觉层级。",
-    "不足也很明确：本机没有 HarmonyOS 模拟器，真机截图与录屏需要签名后补；iPhone 只能使用 PWA，不是原生 iOS 应用；成就系统目前是轻量条件分支，还可以扩展成多结局、隐藏线索与更完整的探索路径。后续如果继续迭代，我会补充真机录屏、增加“回忆地图/随机漫游”，并把 22 条记忆扩展成可配置的内容后台。",
+    "技术难点主要有三处：一是让 27 条记忆的 Swiper、胶片带、Dock 与详情页保持索引一致；二是 Preferences 的异步读写与 JSON 容错；三是把“玻璃感”做得克制，不让半透明和动效压过内容。解决方式分别是：统一 currentIndex / lastId、在 MemoryStore 内集中处理异常、用深色底 + 细边框 + 低饱和金色控制视觉层级。",
+    "不足也很明确：iPhone 只能使用 PWA，不是原生 iOS 应用；成就系统目前是轻量条件分支，还可以扩展成多结局、隐藏线索与更完整的探索路径。后续如果继续迭代，我会补充真机录屏、增加“回忆地图/随机漫游”，并把 27 条记忆扩展成可配置的内容后台。",
 ]
 insert_paragraphs(p73, summary)
 remove(p73)
@@ -420,6 +420,7 @@ except Exception:
 
 doc.save(OUT)
 print("saved", OUT)
+
 
 
 

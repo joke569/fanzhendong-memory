@@ -1,4 +1,4 @@
-import { MemoryItem, lineEn } from '../model/MemoryModels';
+﻿import { MemoryItem, lineEn } from '../model/MemoryModels';
 import { MEMORIES } from '../data/MemoryData';
 
 @Component
@@ -6,6 +6,7 @@ export struct MemoryPoster {
   @Prop item: MemoryItem = MEMORIES[0];
   @Prop isFavorite: boolean = false;
   @Prop reduceMotion: boolean = false;
+  @Prop isActive: boolean = false;
   onOpen: () => void = () => {};
 
   build() {
@@ -15,6 +16,16 @@ export struct MemoryPoster {
         .height('100%')
         .objectFit(ImageFit.Cover)
 
+      if (this.item.video.length > 0) {
+        Video({ src: $rawfile(this.item.video) })
+          .width('100%')
+          .height('100%')
+          .objectFit(ImageFit.Cover)
+          .autoPlay(this.isActive && !this.reduceMotion)
+          .muted(true)
+          .loop(true)
+          .controls(false)
+      }
       Column()
         .width('100%')
         .height('100%')
@@ -111,3 +122,5 @@ export struct MemoryPoster {
     })
   }
 }
+
+
